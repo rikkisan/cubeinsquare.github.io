@@ -78,8 +78,9 @@ for the individual commits.
 
 ## Queued releases
 
-**Both bundles are on HOLD until Google answers the AdSense resubmission** (the owner sent it on 2026-11-19 and
-wants no new tool published during the review; decided 2026-11-20). When the answer comes: the announcement builder
+**Both bundles are on HOLD.** It was set until Google answered the AdSense resubmission (the owner sent it on
+2026-11-19 and wanted no new tool published during the review; decided 2026-11-20). Google declined on 2026-11-28;
+the HOLD stays until the owner decides what comes next. When the answer comes: the announcement builder
 goes out first, on the next Sunday, and the painting generator one Sunday later, because it takes its hub copies
 from the live hubs after the announcement builder has changed them. Each bundle's `HOLD` file lists its steps
 (rename the folder to the real date, `data-released` on the catalog cards, `drip-check-base.sh`, delete `HOLD`).
@@ -136,9 +137,9 @@ repeated one generated paragraph under every heading, many articles still taught
 1–8 of the audit's top list are done. Work runs in waves; commands added or fixed along the way are listed with the
 expected result in `.drip/drafts/commands-to-test.md` for an in-game run.
 
-**Resubmitted 2026-11-19; the review is running.** Until Google answers, no new tool or article goes live (both queued
-bundles carry `HOLD`, see "Queued releases"). Fixes to existing pages may still land. Record the answer and its
-date here; on a refusal, read the reason before releasing anything.
+**Resubmitted 2026-11-19, declined again on 2026-11-28** (AdSense email of that day; the reason in the account is
+again low-value content). Both queued bundles still carry `HOLD` (see "Queued releases"). Open, raised by the owner on
+2026-11-30: another ad network instead, what to change before a third request, and when to release the bundles.
 
 **Wave A, done 2026-10-24**
 
@@ -268,8 +269,8 @@ keeps `sitemap.xml` current.
 
 ## Operating rules
 
-AdSense declined the site; it was resubmitted on 2026-11-19 and is under review, so content quality comes first and
-nothing new is published until the answer:
+AdSense declined the site twice (the second time on 2026-11-28, after the resubmission of 2026-11-19), so content
+quality comes first, and nothing new is published until the owner lifts the HOLD:
 
 - Prefer content depth, documentation and queue work. Avoid large live-page restructuring unless it fixes a real bug.
 - Do not add thin placeholder pages; every new release should include a tool or article with enough context, navigation, and sitemap coverage.
