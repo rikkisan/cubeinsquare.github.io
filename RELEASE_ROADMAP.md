@@ -141,6 +141,15 @@ expected result in `.drip/drafts/commands-to-test.md` for an in-game run.
 again low-value content). Both queued bundles still carry `HOLD` (see "Queued releases"). Open, raised by the owner on
 2026-11-30: another ad network instead, what to change before a third request, and when to release the bundles.
 
+**Pages without the shared skeleton, started 2026-11-30.** Most tool pages end in the same three blocks (how to use
+it field by field, three pitfalls, versions), which reads as text produced in bulk. The plan: rebuild each page
+around data and findings only that tool has, then add the owner's own material (in-game screenshots, server stories).
+First page done, `/sphere-generator/` (x4): block counts per radius computed with the tool's own `isFilled` (solid,
+one-block shell, dome roof), the dome-roof trap (Upper dome is a solid half: 9,385 blocks at radius 16 against 2,350
+for the top of a hollow shell), and a check that every hollow shell, radius 2–64 and thickness 1–4, is closed face to
+face (watertight). The Upper dome note in `sphere-generator.js` and the guide's mode table no longer recommend it for
+roofs, and the German summary says "Obere Kuppel" like the menu. Next: the loot table generator.
+
 **Wave A, done 2026-10-24**
 
 - Bossbar guide and event article rewritten (x4); the countdown article folded into the event article with a

@@ -65,7 +65,7 @@
     <!-- /consent-defaults -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6745837623494230" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="/assets/styles.css">
-    <link rel="stylesheet" href="/assets/sphere-generator.css?v=20260910">
+    <link rel="stylesheet" href="/assets/sphere-generator.css?v=20261130">
 </head>
 <body>
 <div class="steam-navbar">
@@ -248,42 +248,46 @@
             </section>
         </div>
     </section>
-    <div class="sphere-help"><section class="tool-panel">
-                <h2>How to use the planner</h2>
-                <div class="sphere-help-grid">
-                    <article class="resource-card">
-                        <h3>Start from the widest layer</h3>
-                        <p>The widest slice gives you the footprint fastest. Once that ring feels right, moving up or down becomes much easier.</p>
-                    </article>
-                    <article class="resource-card">
-                        <h3>Use circles for flat foundations</h3>
-                        <p>The circle modes are useful on their own for floors, towers, wells, ritual zones, and any top-down round composition.</p>
-                    </article>
-                    <article class="resource-card">
-                        <h3>Build hollow when the inside matters</h3>
-                        <p>If the outside silhouette is the goal, a hollow shell usually saves blocks and gives you room for lighting, stairs, and decoration.</p>
-                    </article>
-                </div>
-            </section></div>
 
-    <section class="page-section" id="tool-usage">
-        <h2 class="section-title">How to use the generator</h2>
-        <p class="section-intro">Pick a mode and radius, then step through the shape layer by layer. The summary, the 3D preview and the block map all follow the layer you select.</p>
+    <section class="page-section" id="sphere-blocks">
+        <h2 class="section-title">How many blocks a sphere takes</h2>
+        <p class="section-intro">Counted with the same code that draws the shapes above, so the numbers match the build summary. The shell is one block thick; the dome roof is the top half of that shell, from Layer 0 up. A shulker box holds 1,728 blocks.</p>
+        <p class="section-intro">The bigger the sphere, the more a shell saves. At radius 8 it takes under half the blocks of a solid sphere; at radius 64 it takes 7%, 44 shulker boxes against 643. A shell two blocks thick costs about one and a half times the one-block shell (1.6 times on the biggest spheres).</p>
+        <table class="compact-table sphere-count-table">
+            <thead><tr><th>Radius (width)</th><th>Solid sphere</th><th>Hollow shell</th><th>Dome roof</th></tr></thead>
+            <tbody>
+                <tr><td>5 (11)</td><td>619</td><td>368</td><td>206</td></tr>
+                <tr><td>8 (17)</td><td>2,373</td><td>1,064</td><td>570</td></tr>
+                <tr><td>10 (21)</td><td>4,553</td><td>1,752</td><td>922</td></tr>
+                <tr><td>12 (25)</td><td>7,809</td><td>2,624</td><td>1,374</td></tr>
+                <tr><td>16 (33)</td><td>17,941</td><td>4,544</td><td>2,350</td></tr>
+                <tr><td>20 (41)</td><td>34,889</td><td>7,280</td><td>3,742</td></tr>
+                <tr><td>25 (51)</td><td>67,451</td><td>11,336</td><td>5,790</td></tr>
+                <tr><td>32 (65)</td><td>140,329</td><td>18,464</td><td>9,390</td></tr>
+                <tr><td>48 (97)</td><td>470,281</td><td>42,488</td><td>21,466</td></tr>
+                <tr><td>64 (129)</td><td>1,110,717</td><td>75,992</td><td>38,298</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="page-section" id="sphere-dome-roof">
+        <h2 class="section-title">For a dome roof, use Hollow sphere</h2>
+        <p class="section-intro">Upper dome fills the whole top half: 9,385 blocks at radius 16, with no room inside. That suits a hill or a cap you mean to carve. For a roof, an observatory or a greenhouse, pick Hollow sphere and build only Layer 0 and the layers above it: 2,350 blocks at the same radius, a quarter of the cost.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Six modes</h3><p>Solid sphere, hollow sphere, upper and lower dome, filled and outline circle. Hollow modes add a shell thickness from one to four blocks.</p></article>
-            <article class="resource-card"><h3>Radius and diameter</h3><p>Every shape is centred on one block, so the diameter is twice the radius plus one: radius 7 is 15 blocks across. Radius goes up to 64.</p></article>
-            <article class="resource-card"><h3>Layers</h3><p>Previous, Next, the slider and the layer list move through the slices; each is labelled with its height from the centre, <code>y=0</code> being the middle and widest layer. The 3D view can show the whole shape, highlight the layer, or show that layer alone.</p></article>
-            <article class="resource-card"><h3>Copy</h3><p>Copy current layer while you build; copy all layers for a full reference to share. In the copied text <code>#</code> is a block and <code>.</code> is empty.</p></article>
+            <article class="resource-card"><h3>Walls that meet the dome</h3><p>Outline circle with the same radius and thickness is exactly the Layer 0 ring of the hollow sphere. Raise a round tower from that circle and the dome sits on it without a step.</p></article>
+            <article class="resource-card"><h3>Thicker means inward</h3><p>A thicker shell grows toward the centre. The outside and the outer edge of Layer 0 stay the same, so walls planned for a one-block shell still line up.</p></article>
+            <article class="resource-card"><h3>Lower dome is for digging</h3><p>Lower dome is the bottom half filled solid: exactly the blocks to dig out for a round pit, a pool or an underground hall.</p></article>
         </div>
     </section>
 
-    <section class="page-section" id="tool-pitfalls">
-        <h2 class="section-title">Planning a big build</h2>
-        <div class="resource-grid">
-            <article class="resource-card"><h3>Count the material</h3><p>Total blocks divided by 64 is the number of stacks; a shulker box holds 27 stacks, 1,728 blocks. A hollow shell needs far fewer blocks than a solid sphere of the same radius.</p></article>
-            <article class="resource-card"><h3>Build from the widest layer out</h3><p>Start at the middle layer, the widest one, and work up and down from it. It is easier to keep the curve true than starting at a tiny cap.</p></article>
-            <article class="resource-card"><h3>Top and front views</h3><p>The top view shows the current layer as you will place it; the front view shows the silhouette, which is where an uneven sphere shows first.</p></article>
-        </div>
+    <section class="page-section" id="sphere-watertight">
+        <h2 class="section-title">Is a one-block shell watertight?</h2>
+        <p class="section-intro">Yes. We checked every hollow sphere the generator draws, radius 2 to 64 with a shell one to four blocks thick: no gap runs through the shell face to face. Water spreads only sideways and down through block faces, and mobs cannot slip between blocks that touch only at an edge, so a one-block glass shell is enough for an underwater base. Built under water, it stays flooded inside; empty it with sponges, or fill it with sand and dig the sand out.</p>
+    </section>
+
+    <section class="page-section" id="tool-usage">
+        <h2 class="section-title">Building it layer by layer</h2>
+        <p class="section-intro">Layers count from the centre: Layer 0 is the widest, +1 is the one above it, -1 the one below. Start at Layer 0 and work up and down from there. The width is always odd, twice the radius plus one, because every shape is centred on one block. For an even width, double the centre: build Layer 0 twice, and in every layer repeat the middle row and the middle column. Copy current layer gives the slice as text, <code>#</code> for a block and <code>.</code> for air, to keep on a second screen or send to whoever builds the other half.</p>
     </section>
 
     <section class="page-section" id="tool-versions">
@@ -298,6 +302,6 @@
 <script src="/assets/tracking-config.js"></script>
 <script src="/assets/tracking.js"></script>
 <script src="/assets/sphere-preview.js?v=20260910"></script>
-<script src="/assets/sphere-generator.js?v=20260910"></script>
+<script src="/assets/sphere-generator.js?v=20261130"></script>
 </body>
 </html>

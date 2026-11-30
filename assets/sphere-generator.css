@@ -11,7 +11,7 @@
 .sphere-page .page-lead { max-width: 900px; font-size: 1rem; line-height: 1.7; }
 .sphere-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 22px; align-items: start; }
 .sphere-sidebar, .sphere-workspace { display: grid; gap: 18px; min-width: 0; }
-.sphere-page .sphere-sidebar .tool-panel, .sphere-page .sphere-workspace .tool-panel, .sphere-page .sphere-help .tool-panel { border: 1px solid var(--sphere-line); border-radius: 16px; padding: 20px; background: var(--glass-bg); }
+.sphere-page .sphere-sidebar .tool-panel, .sphere-page .sphere-workspace .tool-panel { border: 1px solid var(--sphere-line); border-radius: 16px; padding: 20px; background: var(--glass-bg); }
 .sphere-page .tool-panel h2 { font-size: 1.12rem; letter-spacing: -.015em; margin: 0 0 18px; }
 .sphere-page .tool-panel h3 { font-size: .95rem; margin: 0; }
 .sphere-control-grid { display: grid; gap: 14px; }
@@ -70,15 +70,11 @@
 .sphere-export summary { cursor: pointer; color: var(--text-main); font-size: .88rem; font-weight: 600; padding: 4px 0; }
 .sphere-layer-copy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 10px; }
 .sphere-text-output { margin: 14px 0 0; max-height: 420px; max-width: 100%; overflow: auto; padding: 16px; border-radius: 8px; background: var(--sphere-surface); color: var(--text-main); font: .8rem/1.6 ui-monospace, Consolas, monospace; white-space: pre; }
-.sphere-help { margin-top: 22px; }
-.sphere-help-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.sphere-help-grid .resource-card { min-width: 0; }
 :root[data-design="modern"] .sphere-page { --sphere-surface: rgba(12,15,21,.35); --sphere-line: rgba(177,185,202,.14); }
 @media (max-width: 979px) {
     .sphere-layout { grid-template-columns: minmax(0, 1fr); }
     .sphere-sidebar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
     .sphere-scene { height: 430px; }
-    .sphere-help-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 540px) {
     .sphere-page { width: calc(100% - 24px); margin-top: 32px; }
@@ -98,4 +94,9 @@
     .sphere-projection-grid { grid-template-columns: minmax(0, 1fr); }
     .sphere-canvas-frame { padding: 10px; }
     .sphere-layer-copy-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* The block count table fits a phone screen instead of scrolling sideways. */
+@media (max-width: 700px) {
+    .sphere-page .sphere-count-table { display: table; }
+    .sphere-page .sphere-count-table th, .sphere-page .sphere-count-table td { white-space: normal; padding: 9px 6px; font-size: .82rem; }
 }

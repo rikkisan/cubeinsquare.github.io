@@ -102,19 +102,19 @@
         upper_dome: {
             en: {
                 label: 'Upper dome',
-                note: 'Use the upper dome for observatories, shrine roofs, greenhouse caps, and any build that only needs the top half.'
+                note: 'The upper dome is the top half filled solid: a hill, a solid crown or a block to carve. For a roof, an observatory or a greenhouse, pick Hollow sphere and build only from Layer 0 up.'
             },
             ru: {
                 label: 'Верхний купол',
-                note: 'Верхний купол подходит для обсерваторий, святилищ, теплиц и любых построек, где нужна только верхняя половина.'
+                note: 'Верхний купол — это верхняя половина, заполненная целиком: холм, сплошное навершие или заготовка под резьбу. Для крыши, обсерватории или теплицы выберите «Полая сфера» и стройте только от слоя 0 и выше.'
             },
             fr: {
                 label: 'Dôme supérieur',
-                note: 'Le dôme supérieur fonctionne bien pour les observatoires, les toits de sanctuaire, les serres et toute forme qui ne garde que la moitié haute.'
+                note: 'Le dôme supérieur est la moitié haute remplie entièrement : une colline, un sommet plein ou un bloc à sculpter. Pour un toit, un observatoire ou une serre, choisissez « Sphère creuse » et ne construisez qu’à partir de la couche 0.'
             },
             de: {
-                label: 'Oberes Kuppelstück',
-                note: 'Die obere Kuppel ist praktisch für Observatorien, Schrein-Dächer, Gewächshäuser und alle Formen, die nur die obere Hälfte brauchen.'
+                label: 'Obere Kuppel',
+                note: 'Die obere Kuppel ist die obere Hälfte, voll gefüllt: ein Hügel, eine massive Krone oder ein Block zum Aushöhlen. Für ein Dach, ein Observatorium oder ein Gewächshaus wähle „Hohle Kugel“ und baue nur ab Ebene 0 aufwärts.'
             }
         },
         lower_dome: {

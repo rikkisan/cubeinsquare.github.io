@@ -65,7 +65,7 @@
     <!-- /consent-defaults -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6745837623494230" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="/assets/styles.css">
-    <link rel="stylesheet" href="/assets/sphere-generator.css?v=20260910">
+    <link rel="stylesheet" href="/assets/sphere-generator.css?v=20261130">
 </head>
 <body>
 <div class="steam-navbar">
@@ -248,42 +248,46 @@
             </section>
         </div>
     </section>
-    <div class="sphere-help"><section class="tool-panel">
-                <h2>Comment lire le plan</h2>
-                <div class="sphere-help-grid">
-                    <article class="resource-card">
-                        <h3>Commencez par la couche la plus large</h3>
-                        <p>La coupe la plus large donne l’empreinte la plus vite. Une fois cette base posée, monter ou descendre d’une couche devient beaucoup plus simple.</p>
-                    </article>
-                    <article class="resource-card">
-                        <h3>Les cercles servent aussi seuls</h3>
-                        <p>Les modes cercle sont utiles pour des sols, des tours, des puits, des zones rituelles et toute composition ronde vue du dessus.</p>
-                    </article>
-                    <article class="resource-card">
-                        <h3>Une coque creuse aide quand l’intérieur compte</h3>
-                        <p>Si le but principal est la silhouette extérieure, une coque creuse économise souvent des blocs et laisse la place pour l’éclairage, les escaliers et le décor.</p>
-                    </article>
-                </div>
-            </section></div>
 
-    <section class="page-section" id="tool-usage">
-        <h2 class="section-title">Utiliser le générateur</h2>
-        <p class="section-intro">Choisissez un mode et un rayon, puis parcourez la forme couche par couche. Le résumé, l’aperçu 3D et la carte de blocs suivent la couche choisie.</p>
+    <section class="page-section" id="sphere-blocks">
+        <h2 class="section-title">Combien de blocs pour une sphère</h2>
+        <p class="section-intro">Les chiffres sont calculés avec le même code que les formes ci-dessus&nbsp;: ils correspondent donc au «&nbsp;Résumé&nbsp;». La coque fait ici un bloc d’épaisseur, et le toit en dôme est la moitié haute de cette coque, à partir de la couche 0. Une boîte de Shulker contient 1&#8239;728 blocs.</p>
+        <p class="section-intro">Plus la sphère est grande, plus la coque fait économiser. Au rayon 8, elle demande moins de la moitié des blocs d’une sphère pleine&nbsp;; au rayon 64, seulement 7&nbsp;%&nbsp;: 44 boîtes de Shulker contre 643. Une coque de deux blocs d’épaisseur coûte environ une fois et demie la coque d’un bloc (1,6 fois sur les plus grandes sphères).</p>
+        <table class="compact-table sphere-count-table">
+            <thead><tr><th>Rayon (largeur)</th><th>Sphère pleine</th><th>Coque creuse</th><th>Toit en dôme</th></tr></thead>
+            <tbody>
+                <tr><td>5 (11)</td><td>619</td><td>368</td><td>206</td></tr>
+                <tr><td>8 (17)</td><td>2&#8239;373</td><td>1&#8239;064</td><td>570</td></tr>
+                <tr><td>10 (21)</td><td>4&#8239;553</td><td>1&#8239;752</td><td>922</td></tr>
+                <tr><td>12 (25)</td><td>7&#8239;809</td><td>2&#8239;624</td><td>1&#8239;374</td></tr>
+                <tr><td>16 (33)</td><td>17&#8239;941</td><td>4&#8239;544</td><td>2&#8239;350</td></tr>
+                <tr><td>20 (41)</td><td>34&#8239;889</td><td>7&#8239;280</td><td>3&#8239;742</td></tr>
+                <tr><td>25 (51)</td><td>67&#8239;451</td><td>11&#8239;336</td><td>5&#8239;790</td></tr>
+                <tr><td>32 (65)</td><td>140&#8239;329</td><td>18&#8239;464</td><td>9&#8239;390</td></tr>
+                <tr><td>48 (97)</td><td>470&#8239;281</td><td>42&#8239;488</td><td>21&#8239;466</td></tr>
+                <tr><td>64 (129)</td><td>1&#8239;110&#8239;717</td><td>75&#8239;992</td><td>38&#8239;298</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="page-section" id="sphere-dome-roof">
+        <h2 class="section-title">Pour un toit en dôme, prenez «&nbsp;Sphère creuse&nbsp;»</h2>
+        <p class="section-intro">«&nbsp;Dôme supérieur&nbsp;» remplit toute la moitié haute&nbsp;: 9&#8239;385 blocs au rayon 16, sans la moindre place à l’intérieur. Cela convient à une colline ou à un sommet que vous comptez sculpter. Pour un toit, un observatoire ou une serre, choisissez «&nbsp;Sphère creuse&nbsp;» et ne construisez que la couche 0 et celles du dessus&nbsp;: 2&#8239;350 blocs au même rayon, quatre fois moins.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Six modes</h3><p>Sphère pleine, sphère creuse, dôme supérieur et inférieur, cercle plein et contour. Les modes creux ajoutent une épaisseur de coque d’un à quatre blocs.</p></article>
-            <article class="resource-card"><h3>Rayon et diamètre</h3><p>Chaque forme est centrée sur un bloc : le diamètre vaut deux fois le rayon plus un, donc un rayon de 7 fait 15 blocs de large. Le rayon va jusqu’à 64.</p></article>
-            <article class="resource-card"><h3>Couches</h3><p>Précédent, Suivant, le curseur et la liste parcourent les tranches ; chacune porte sa hauteur par rapport au centre, <code>y=0</code> étant la couche du milieu, la plus large. La vue 3D montre la forme entière, met la couche en évidence ou n’affiche qu’elle.</p></article>
-            <article class="resource-card"><h3>Copier</h3><p>Copiez la couche en cours pendant la construction, toutes les couches pour une référence complète à partager. Dans le texte copié, <code>#</code> est un bloc et <code>.</code> est vide.</p></article>
+            <article class="resource-card"><h3>Des murs qui rejoignent le dôme</h3><p>«&nbsp;Cercle contour&nbsp;» avec le même rayon et la même épaisseur reproduit exactement l’anneau de la couche 0 de la sphère creuse. Montez une tour ronde sur ce cercle et le dôme s’y pose sans marche.</p></article>
+            <article class="resource-card"><h3>Plus épais, c’est vers l’intérieur</h3><p>Une coque plus épaisse gagne vers le centre. La silhouette extérieure et le bord extérieur de la couche 0 ne bougent pas&nbsp;: des murs prévus pour une coque d’un bloc tombent toujours juste.</p></article>
+            <article class="resource-card"><h3>Le dôme inférieur sert à creuser</h3><p>«&nbsp;Dôme inférieur&nbsp;» est la moitié basse remplie&nbsp;: exactement les blocs à retirer pour une fosse ronde, un bassin ou une salle souterraine.</p></article>
         </div>
     </section>
 
-    <section class="page-section" id="tool-pitfalls">
-        <h2 class="section-title">Préparer une grande construction</h2>
-        <div class="resource-grid">
-            <article class="resource-card"><h3>Compter les matériaux</h3><p>Le total de blocs divisé par 64 donne le nombre de piles ; une boîte de Shulker contient 27 piles, soit 1 728 blocs. Une coque creuse demande bien moins de blocs qu’une sphère pleine de même rayon.</p></article>
-            <article class="resource-card"><h3>Partir de la couche la plus large</h3><p>Commencez par la couche du milieu, la plus large, puis montez et descendez. La courbe reste plus juste qu’en partant d’un minuscule sommet.</p></article>
-            <article class="resource-card"><h3>Vues de dessus et de face</h3><p>La vue de dessus montre la couche telle que vous la poserez ; la vue de face montre la silhouette, là où une sphère irrégulière se voit en premier.</p></article>
-        </div>
+    <section class="page-section" id="sphere-watertight">
+        <h2 class="section-title">Une coque d’un bloc est-elle étanche&nbsp;?</h2>
+        <p class="section-intro">Oui. Nous avons vérifié chaque sphère creuse que le générateur dessine, du rayon 2 au rayon 64, avec une coque de un à quatre blocs d’épaisseur&nbsp;: aucune ouverture ne traverse la coque face contre face. L’eau ne s’écoule que sur les côtés et vers le bas, par les faces des blocs, et les mobs ne passent pas entre deux blocs qui ne se touchent que par une arête&nbsp;: une coque de verre d’un bloc suffit pour une base sous-marine. Construite sous l’eau, elle reste pleine d’eau&nbsp;; videz-la avec des éponges, ou remplissez-la de sable puis creusez-le.</p>
+    </section>
+
+    <section class="page-section" id="tool-usage">
+        <h2 class="section-title">Construire couche par couche</h2>
+        <p class="section-intro">Les couches se comptent depuis le centre&nbsp;: la couche 0 est la plus large, +1 celle du dessus, -1 celle du dessous. Commencez par la couche 0, puis montez et descendez à partir d’elle. La largeur est toujours impaire, deux fois le rayon plus un, car chaque forme est centrée sur un bloc. Pour une largeur paire, doublez le centre&nbsp;: construisez la couche 0 deux fois et, dans chaque couche, répétez la rangée et la colonne du milieu. «&nbsp;Copier la couche&nbsp;» donne la tranche en texte, <code>#</code> pour un bloc et <code>.</code> pour l’air, à garder sur un second écran ou à envoyer à la personne qui construit l’autre moitié.</p>
     </section>
 
     <section class="page-section" id="tool-versions">
@@ -298,6 +302,6 @@
 <script src="/assets/tracking-config.js"></script>
 <script src="/assets/tracking.js"></script>
 <script src="/assets/sphere-preview.js?v=20260910"></script>
-<script src="/assets/sphere-generator.js?v=20260910"></script>
+<script src="/assets/sphere-generator.js?v=20261130"></script>
 </body>
 </html>

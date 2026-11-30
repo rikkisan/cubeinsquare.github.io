@@ -65,7 +65,7 @@
     <!-- /consent-defaults -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6745837623494230" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="/assets/styles.css">
-    <link rel="stylesheet" href="/assets/sphere-generator.css?v=20260910">
+    <link rel="stylesheet" href="/assets/sphere-generator.css?v=20261130">
 </head>
 <body>
 <div class="steam-navbar">
@@ -248,42 +248,46 @@
             </section>
         </div>
     </section>
-    <div class="sphere-help"><section class="tool-panel">
-                <h2>So liest du den Plan</h2>
-                <div class="sphere-help-grid">
-                    <article class="resource-card">
-                        <h3>Beginne mit der breitesten Ebene</h3>
-                        <p>Der breiteste Schnitt zeigt den Grundriss am schnellsten. Wenn dieser Ring stimmt, wird der Rest nach oben oder unten deutlich einfacher.</p>
-                    </article>
-                    <article class="resource-card">
-                        <h3>Kreise sind auch allein nützlich</h3>
-                        <p>Die Kreis-Modi helfen bei Böden, Türmen, Brunnen, Ritualflächen und jeder runden Komposition von oben.</p>
-                    </article>
-                    <article class="resource-card">
-                        <h3>Baue hohl, wenn der Innenraum wichtig ist</h3>
-                        <p>Wenn vor allem die Außenform zählt, spart eine hohle Schale oft Blöcke und lässt Platz für Licht, Treppen und Innenausbau.</p>
-                    </article>
-                </div>
-            </section></div>
 
-    <section class="page-section" id="tool-usage">
-        <h2 class="section-title">So benutzt du den Generator</h2>
-        <p class="section-intro">Wähl Modus und Radius und geh die Form Schicht für Schicht durch. Übersicht, 3D-Vorschau und Blockkarte folgen der gewählten Schicht.</p>
+    <section class="page-section" id="sphere-blocks">
+        <h2 class="section-title">Wie viele Blöcke eine Kugel braucht</h2>
+        <p class="section-intro">Gezählt mit demselben Code, der die Formen oben zeichnet, die Zahlen stimmen also mit der „Zusammenfassung“ überein. Die Hülle ist hier einen Block dick, das Kuppeldach ist die obere Hälfte dieser Hülle, ab Ebene 0 aufwärts. Eine Shulker-Kiste fasst 1.728 Blöcke.</p>
+        <p class="section-intro">Je größer die Kugel, desto mehr spart die Hülle. Bei Radius 8 braucht sie weniger als die Hälfte der Blöcke einer vollen Kugel, bei Radius 64 nur 7&nbsp;%: 44 Shulker-Kisten statt 643. Eine zwei Blöcke dicke Hülle kostet etwa das Anderthalbfache der einfachen (bei den größten Kugeln das 1,6-Fache).</p>
+        <table class="compact-table sphere-count-table">
+            <thead><tr><th>Radius (Breite)</th><th>Volle Kugel</th><th>Hohle Hülle</th><th>Kuppeldach</th></tr></thead>
+            <tbody>
+                <tr><td>5 (11)</td><td>619</td><td>368</td><td>206</td></tr>
+                <tr><td>8 (17)</td><td>2.373</td><td>1.064</td><td>570</td></tr>
+                <tr><td>10 (21)</td><td>4.553</td><td>1.752</td><td>922</td></tr>
+                <tr><td>12 (25)</td><td>7.809</td><td>2.624</td><td>1.374</td></tr>
+                <tr><td>16 (33)</td><td>17.941</td><td>4.544</td><td>2.350</td></tr>
+                <tr><td>20 (41)</td><td>34.889</td><td>7.280</td><td>3.742</td></tr>
+                <tr><td>25 (51)</td><td>67.451</td><td>11.336</td><td>5.790</td></tr>
+                <tr><td>32 (65)</td><td>140.329</td><td>18.464</td><td>9.390</td></tr>
+                <tr><td>48 (97)</td><td>470.281</td><td>42.488</td><td>21.466</td></tr>
+                <tr><td>64 (129)</td><td>1.110.717</td><td>75.992</td><td>38.298</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="page-section" id="sphere-dome-roof">
+        <h2 class="section-title">Für ein Kuppeldach: „Hohle Kugel“</h2>
+        <p class="section-intro">„Obere Kuppel“ füllt die ganze obere Hälfte: 9.385 Blöcke bei Radius 16, ohne Platz im Inneren. Das passt für einen Hügel oder eine Krone, die du später aushöhlen willst. Für ein Dach, ein Observatorium oder ein Gewächshaus wähle „Hohle Kugel“ und baue nur Ebene 0 und alles darüber: 2.350 Blöcke beim selben Radius, ein Viertel.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Sechs Modi</h3><p>Massive Kugel, Hohlkugel, obere und untere Kuppel, Vollkreis und Kreisumriss. Hohle Modi bekommen eine Wandstärke von ein bis vier Blöcken.</p></article>
-            <article class="resource-card"><h3>Radius und Durchmesser</h3><p>Jede Form ist auf einen Block zentriert, der Durchmesser ist also doppelter Radius plus eins: Radius 7 sind 15 Blöcke Breite. Der Radius geht bis 64.</p></article>
-            <article class="resource-card"><h3>Schichten</h3><p>Zurück, Weiter, der Regler und die Schichtliste bewegen sich durch die Scheiben; jede trägt ihre Höhe zur Mitte, <code>y=0</code> ist die mittlere, breiteste Schicht. Die 3D-Ansicht zeigt die ganze Form, hebt die Schicht hervor oder zeigt nur sie.</p></article>
-            <article class="resource-card"><h3>Kopieren</h3><p>Kopier beim Bauen die aktuelle Schicht, für eine vollständige Vorlage zum Weitergeben alle Schichten. Im kopierten Text ist <code>#</code> ein Block und <code>.</code> leer.</p></article>
+            <article class="resource-card"><h3>Wände, die zur Kuppel passen</h3><p>„Kreisumriss“ mit demselben Radius und derselben Dicke ist genau der Ring von Ebene 0 der hohlen Kugel. Zieh aus diesem Kreis einen runden Turm hoch, und die Kuppel sitzt ohne Stufe darauf.</p></article>
+            <article class="resource-card"><h3>Dicker heißt nach innen</h3><p>Eine dickere Hülle wächst zur Mitte hin. Außenform und Außenkante von Ebene 0 bleiben gleich, Wände für eine Hülle aus einem Block passen also weiterhin.</p></article>
+            <article class="resource-card"><h3>Untere Kuppel zum Graben</h3><p>„Untere Kuppel“ ist die untere Hälfte, voll gefüllt: genau die Blöcke, die du für eine runde Grube, ein Becken oder eine unterirdische Halle ausheben musst.</p></article>
         </div>
     </section>
 
-    <section class="page-section" id="tool-pitfalls">
-        <h2 class="section-title">Einen großen Bau planen</h2>
-        <div class="resource-grid">
-            <article class="resource-card"><h3>Material zählen</h3><p>Gesamtblöcke durch 64 ergibt die Stapel; eine Shulkerkiste fasst 27 Stapel, also 1.728 Blöcke. Eine Hohlkugel braucht weit weniger Blöcke als eine massive Kugel mit gleichem Radius.</p></article>
-            <article class="resource-card"><h3>Von der breitesten Schicht aus bauen</h3><p>Fang mit der mittleren, breitesten Schicht an und arbeite dich nach oben und unten. So bleibt die Kurve sauberer, als wenn du mit einer winzigen Spitze beginnst.</p></article>
-            <article class="resource-card"><h3>Drauf- und Vorderansicht</h3><p>Die Draufsicht zeigt die aktuelle Schicht so, wie du sie setzt; die Vorderansicht die Silhouette, an der eine ungleichmäßige Kugel zuerst auffällt.</p></article>
-        </div>
+    <section class="page-section" id="sphere-watertight">
+        <h2 class="section-title">Ist eine Hülle aus einem Block dicht?</h2>
+        <p class="section-intro">Ja. Wir haben jede hohle Kugel geprüft, die der Generator zeichnet, Radius 2 bis 64 mit einer Hülle aus einem bis vier Blöcken: Keine Lücke führt Fläche an Fläche durch die Hülle. Wasser fließt nur seitlich und nach unten über Blockflächen, und Mobs kommen nicht zwischen Blöcken durch, die sich nur an einer Kante berühren. Eine Glashülle aus einem Block reicht also für eine Unterwasserbasis. Baust du sie unter Wasser, bleibt das Innere geflutet; leere es mit Schwämmen oder füll es mit Sand und grab den Sand wieder aus.</p>
+    </section>
+
+    <section class="page-section" id="tool-usage">
+        <h2 class="section-title">Ebene für Ebene bauen</h2>
+        <p class="section-intro">Die Ebenen zählen von der Mitte aus: Ebene 0 ist die breiteste, +1 die darüber, -1 die darunter. Fang bei Ebene 0 an und arbeite dich von dort nach oben und unten. Die Breite ist immer ungerade, doppelter Radius plus eins, weil jede Form um einen Mittelblock liegt. Für eine gerade Breite verdoppelst du die Mitte: Ebene 0 zweimal bauen und in jeder Ebene die mittlere Reihe und die mittlere Spalte wiederholen. „Aktuelle Ebene kopieren“ gibt den Schnitt als Text aus, <code>#</code> für einen Block und <code>.</code> für Luft, für einen zweiten Bildschirm oder für die Person, die die andere Hälfte baut.</p>
     </section>
 
     <section class="page-section" id="tool-versions">
@@ -298,6 +302,6 @@
 <script src="/assets/tracking-config.js"></script>
 <script src="/assets/tracking.js"></script>
 <script src="/assets/sphere-preview.js?v=20260910"></script>
-<script src="/assets/sphere-generator.js?v=20260910"></script>
+<script src="/assets/sphere-generator.js?v=20261130"></script>
 </body>
 </html>
