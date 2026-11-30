@@ -222,30 +222,32 @@
             </div>
         </aside>
     </section>
-    <section class="page-section" id="tool-usage">
-        <h2 class="section-title">Utiliser le générateur</h2>
-        <p class="section-intro">Réglez la table, ajoutez des pools et des entrées : le JSON et son chemin se mettent à jour pendant la saisie. Les préréglages montrent trois formes courantes.</p>
+    <section class="page-section" id="loot-odds">
+        <h2 class="section-title">Ce que donnent vraiment les trois préréglages</h2>
+        <p class="section-intro">Calculé à partir des poids et des plages des préréglages eux-mêmes. Une plage de tirages ou de quantités tombe aussi souvent sur chaque nombre entier qu’elle contient&nbsp;: 2 à 4 tirages, c’est deux, trois ou quatre, chacun une fois sur trois.</p>
+        <p class="section-intro">Le poids est une part du pool, donc chaque nouvelle entrée dilue les autres&nbsp;: une quatrième entrée de poids 4 fait passer le diamant de 1/16 à 1/20. La probabilité est testée avant le tirage&nbsp;: un diamant à 50&nbsp;% ne participe qu’à la moitié des tirages, soit 1/32 par tirage, et le reste du temps le fer et l’or se partagent sa place.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Partir d’un préréglage</h3><p>Dungeon chest tire deux à quatre fois parmi fer, or et un diamant rare. Rare mob drop donne une épée nommée 15 % du temps. Fishing catch donne surtout de la morue et parfois une étiquette.</p></article>
-            <article class="resource-card"><h3>Type de table</h3><p>Coffre, entité, bloc, pêche, cadeau ou générique indique à Minecraft dans quelle situation la table est tirée. Une condition qui n’a de sens qu’à la mort d’un mob ne passe jamais dans une table de coffre.</p></article>
-            <article class="resource-card"><h3>Espace de noms et fichier</h3><p>Ensemble, ils donnent le chemin <code>data/&lt;namespace&gt;/loot_table/&lt;file&gt;.json</code> et l’identifiant utilisé par les commandes, comme <code>harbor:harbor_dungeon</code>.</p></article>
-            <article class="resource-card"><h3>Pools et tirages</h3><p>Chaque pool est tiré à part. Des tirages de 2 à 4 signifient deux, trois ou quatre choix dans ce pool, le nombre étant tiré à chaque utilisation de la table.</p></article>
-            <article class="resource-card"><h3>Entrées</h3><p>Chaque entrée a un objet, un poids, une plage de quantité et, en option, un nom et une probabilité ; le générateur en fait <code>set_count</code>, <code>set_name</code> et une condition <code>random_chance</code>.</p></article>
+            <article class="resource-card"><h3>Coffre de donjon</h3><p>2 à 4 tirages, chacun donnant du fer 10/16 (62,5&nbsp;%), de l’or 5/16 (31&nbsp;%) ou un diamant 1/16 (6&nbsp;%). Un diamant apparaît dans environ un coffre sur six (17,5&nbsp;%), et il faut 12 coffres pour être sûr à 90&nbsp;% d’en trouver un. Un coffre contient en moyenne 4,7 lingots de fer et 1,9 d’or.</p></article>
+            <article class="resource-card"><h3>Drop rare de monstre</h3><p>L’épée tombe sur 15&nbsp;% des monstres tués. Il en faut 15 pour être sûr à 90&nbsp;% de l’avoir, et après 10, un joueur sur cinq n’a toujours rien. Sur notre serveur de test 26.3, 15 zombies sur 100 l’ont lâchée.</p></article>
+            <article class="resource-card"><h3>Prise de pêche</h3><p>Une étiquette sort sur 1 prise sur 21 (4,8&nbsp;%)&nbsp;: il faut donc 48 prises pour être sûr à 90&nbsp;% d’en avoir une.</p></article>
         </div>
     </section>
 
-    <section class="page-section" id="tool-pitfalls">
-        <h2 class="section-title">Lire les probabilités</h2>
+    <section class="page-section" id="loot-hookup">
+        <h2 class="section-title">Faire utiliser votre table par le jeu</h2>
+        <p class="section-intro">Un fichier de votre data pack n’est tiré que si quelque chose y renvoie, et c’est le type de table qui décide quoi. Testez d’abord n’importe quelle table avec <code>/loot give @s loot harbor:harbor_dungeon</code>.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Le poids est relatif</h3><p>Des poids 10, 5 et 1 dans un pool donnent 10/16, 5/16 et 1/16 par tirage : environ 62 %, 31 % et 6 %. Ajouter une entrée baisse les chances de toutes les autres.</p></article>
-            <article class="resource-card"><h3>La probabilité passe d’abord</h3><p>Une entrée avec une probabilité est testée avant le tirage pondéré. Si le test échoue, elle est écartée pour ce tirage et les autres se partagent les chances ; dans un pool à une seule entrée, cela veut simplement dire « aussi souvent ».</p></article>
-            <article class="resource-card"><h3>Brancher la table</h3><p>Testez-la avec <code>/loot give @s loot harbor:harbor_dungeon</code>. Pour l’utiliser, mettez-la sur un conteneur, par exemple <code>/setblock ~ ~1 ~ minecraft:chest{LootTable:"harbor:harbor_dungeon"}</code>, ou sur un mob via son <code>DeathLootTable</code>.</p></article>
+            <article class="resource-card"><h3>Coffre</h3><p><code>/setblock ~ ~1 ~ minecraft:chest{LootTable:"harbor:harbor_dungeon"}</code> tire la table une seule fois, à la première ouverture du coffre. En remplissant un coffre, Minecraft répartit les objets sur des cases vides au hasard et peut couper une pile en deux&nbsp;: un coffre peut donc montrer plus de piles que de tirages.</p></article>
+            <article class="resource-card"><h3>Monstre</h3><p><code>/summon minecraft:zombie ~ ~ ~ {DeathLootTable:"harbor:harbor_guard"}</code> donne votre table à un seul monstre. Pour changer tous les zombies, mettez l’espace de noms <code>minecraft</code> et le nom du fichier <code>entities/zombie</code>. Une simple probabilité ignore Butin.</p></article>
+            <article class="resource-card"><h3>Bloc</h3><p>Il n’y a pas de réglage pour un seul bloc&nbsp;: une table de bloc ne fonctionne qu’en remplacement, espace de noms <code>minecraft</code> et nom du fichier <code>blocks/</code> suivi du bloc, par exemple <code>blocks/gravel</code>. Elle vaut alors pour tous les blocs de ce type.</p></article>
+            <article class="resource-card"><h3>Pêche</h3><p>Une canne à pêche ne lit jamais une table de votre propre espace de noms. Remplacez <code>minecraft:gameplay/fishing/fish</code> pour ne changer que les poissons, ou <code>minecraft:gameplay/fishing</code> pour remplacer toute la prise, déchets et trésors compris.</p></article>
+            <article class="resource-card"><h3>Cadeau</h3><p>Les chats lisent <code>minecraft:gameplay/cat_morning_gift</code>. Les villageois qui remercient un Héros du village lisent <code>minecraft:gameplay/hero_of_the_village/&lt;métier&gt;_gift</code>, par exemple <code>armorer_gift</code>.</p></article>
         </div>
     </section>
 
     <section class="page-section" id="tool-versions">
         <h2 class="section-title">Versions</h2>
-        <p class="section-intro">Le générateur écrit le dossier 1.21+ <code>loot_table</code> ; avant la 1.21, il s’appelait <code>loot_tables</code>, renommez-le dans ce cas. Les plages de quantité utilisent la forme explicite <code>minecraft:uniform</code>, lue par toutes les versions depuis la 1.17.</p>
+        <p class="section-intro">Choisissez la version en haut&nbsp;: la 26.3 et les 1.21 – 26.2 n’utilisent pas les mêmes clés pour les quantités, les noms et les probabilités, et chacune ignore celles de l’autre sans erreur. Avec le mauvais choix, la table se charge mais perd en silence ses quantités, ses noms et ses probabilités. Les plages sont toujours écrites avec leur type, <code>{"type": "minecraft:uniform", "min": 2, "max": 4}</code>&nbsp;: les anciens tutoriels l’omettent, et notre serveur de test 26.3 a refusé de démarrer avec un data pack dont la table contenait <code>"rolls": {"min": 1, "max": 3}</code>. Le dossier s’appelle <code>loot_table</code> depuis la 1.21&nbsp;; avant, c’était <code>loot_tables</code>, renommez-le dans ce cas.</p>
         <div class="tool-button-row"><a class="tool-button" href="/fr/wiki-loot-table-generator/">Guide des tables de butin</a><a class="tool-button tool-button-secondary" href="/fr/datapack-generator/">Générateur de data packs</a></div>
     </section>
 </main>

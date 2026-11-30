@@ -148,7 +148,11 @@ First page done, `/sphere-generator/` (x4): block counts per radius computed wit
 one-block shell, dome roof), the dome-roof trap (Upper dome is a solid half: 9,385 blocks at radius 16 against 2,350
 for the top of a hollow shell), and a check that every hollow shell, radius 2–64 and thickness 1–4, is closed face to
 face (watertight). The Upper dome note in `sphere-generator.js` and the guide's mode table no longer recommend it for
-roofs, and the German summary says "Obere Kuppel" like the menu. Next: the loot table generator.
+roofs, and the German summary says "Obere Kuppel" like the menu. Second, `/loot-table-generator/` (x4): the odds each
+preset really gives (a diamond in 17.5% of dungeon chests, 12 chests for 90%; 15 kills for the 15% sword; 48 catches
+for the name tag), how each table type gets rolled (chest and mob tags, vanilla replacements for blocks, fishing and
+gifts), and the 26.3 findings (keys of the other version dropped silently; `"rolls": {"min": 1, "max": 3}` without a
+type kept the server from starting, `e564070`). The guide already told the 100-zombie story, so the page does not.
 
 **Wave A, done 2026-10-24**
 

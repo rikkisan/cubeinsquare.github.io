@@ -222,30 +222,32 @@
             </div>
         </aside>
     </section>
-    <section class="page-section" id="tool-usage">
-        <h2 class="section-title">So benutzt du den Generator</h2>
-        <p class="section-intro">Leg die Tabelle an, füge Pools und Einträge hinzu – JSON und Pfad aktualisieren sich beim Tippen. Die Vorlagen zeigen drei häufige Formen.</p>
+    <section class="page-section" id="loot-odds">
+        <h2 class="section-title">Was die drei Vorlagen wirklich bringen</h2>
+        <p class="section-intro">Berechnet aus den Gewichten und Bereichen der Vorlagen selbst. Ein Bereich für Würfe oder Anzahl trifft jede ganze Zahl darin gleich oft: 2 bis 4 Würfe heißt zwei, drei oder vier, jedes in einem Drittel der Fälle.</p>
+        <p class="section-intro">Das Gewicht ist ein Anteil am Pool, jeder neue Eintrag verdünnt also die anderen: Ein vierter Eintrag mit Gewicht 4 macht aus dem Diamanten statt 1/16 nur noch 1/20. Die Drop-Chance wird vor der Auswahl geprüft: Ein Diamant mit 50&nbsp;% ist nur bei der Hälfte der Auswahlen dabei, also 1/32 pro Auswahl, und sonst teilen sich Eisen und Gold seinen Platz.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Mit einer Vorlage starten</h3><p>Dungeon chest würfelt zwei- bis viermal über Eisen, Gold und einen seltenen Diamanten. Rare mob drop gibt in 15 % der Fälle ein benanntes Schwert. Fishing catch bringt meist Kabeljau und selten ein Namensschild.</p></article>
-            <article class="resource-card"><h3>Tabellentyp</h3><p>Truhe, Wesen, Block, Angeln, Geschenk oder generisch sagt Minecraft, in welcher Situation die Tabelle gewürfelt wird. Eine Bedingung, die nur bei einem getöteten Mob Sinn ergibt, greift in einer Truhentabelle nie.</p></article>
-            <article class="resource-card"><h3>Namensraum und Dateiname</h3><p>Zusammen ergeben sie den Pfad <code>data/&lt;namespace&gt;/loot_table/&lt;file&gt;.json</code> und die ID für Befehle, etwa <code>harbor:harbor_dungeon</code>.</p></article>
-            <article class="resource-card"><h3>Pools und Würfe</h3><p>Jeder Pool würfelt für sich. Würfe von 2 bis 4 heißt zwei, drei oder vier Ziehungen aus diesem Pool, bei jeder Nutzung der Tabelle neu ausgewürfelt.</p></article>
-            <article class="resource-card"><h3>Einträge</h3><p>Jeder Eintrag hat ein Item, ein Gewicht, einen Mengenbereich und optional einen eigenen Namen und eine Drop-Chance; der Generator macht daraus <code>set_count</code>, <code>set_name</code> und eine <code>random_chance</code>-Bedingung.</p></article>
+            <article class="resource-card"><h3>Dungeon-Truhe</h3><p>2 bis 4 Auswahlen, jede davon Eisen 10/16 (62,5&nbsp;%), Gold 5/16 (31&nbsp;%) oder ein Diamant 1/16 (6&nbsp;%). Ein Diamant steckt in etwa jeder sechsten Truhe (17,5&nbsp;%), und für 90&nbsp;% Sicherheit auf einen brauchst du 12 Truhen. Im Schnitt enthält eine Truhe 4,7 Eisen- und 1,9 Goldbarren.</p></article>
+            <article class="resource-card"><h3>Seltener Mob-Drop</h3><p>Das Schwert fällt bei 15&nbsp;% der Kills. Für 90&nbsp;% Sicherheit brauchst du 15 Kills, und nach 10 Kills hat jeder fünfte Spieler noch keins. Auf unserem 26.3-Testserver ließen es 15 von 100 Zombies fallen.</p></article>
+            <article class="resource-card"><h3>Angel-Fang</h3><p>Ein Namensschild kommt bei 1 von 21 Fängen (4,8&nbsp;%), für 90&nbsp;% Sicherheit also nach 48 Fängen.</p></article>
         </div>
     </section>
 
-    <section class="page-section" id="tool-pitfalls">
-        <h2 class="section-title">Die Chancen richtig lesen</h2>
+    <section class="page-section" id="loot-hookup">
+        <h2 class="section-title">So würfelt das Spiel deine Tabelle</h2>
+        <p class="section-intro">Eine Datei in deinem Datenpaket wird nur gewürfelt, wenn etwas auf sie verweist, und der Tabellentyp bestimmt, was das sein kann. Teste jede Tabelle zuerst mit <code>/loot give @s loot harbor:harbor_dungeon</code>.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Gewicht ist relativ</h3><p>Gewichte 10, 5 und 1 in einem Pool ergeben 10/16, 5/16 und 1/16 pro Ziehung: etwa 62 %, 31 % und 6 %. Jeder neue Eintrag senkt die Chancen aller anderen.</p></article>
-            <article class="resource-card"><h3>Die Drop-Chance kommt zuerst</h3><p>Ein Eintrag mit Drop-Chance wird vor der gewichteten Ziehung geprüft. Fällt der Test durch, scheidet er für diese Ziehung aus und die anderen teilen sich die Chancen; in einem Pool mit nur einem Eintrag heißt es einfach „so oft“.</p></article>
-            <article class="resource-card"><h3>Die Tabelle einbinden</h3><p>Teste sie mit <code>/loot give @s loot harbor:harbor_dungeon</code>. Zum Einsatz hängst du sie an einen Behälter, etwa <code>/setblock ~ ~1 ~ minecraft:chest{LootTable:"harbor:harbor_dungeon"}</code>, oder an einen Mob über seine <code>DeathLootTable</code>.</p></article>
+            <article class="resource-card"><h3>Truhe</h3><p><code>/setblock ~ ~1 ~ minecraft:chest{LootTable:"harbor:harbor_dungeon"}</code> würfelt die Tabelle einmal, wenn die Truhe zum ersten Mal geöffnet wird. Beim Füllen verteilt Minecraft die Items auf zufällige leere Slots und kann einen Stapel teilen, deshalb zeigt eine Truhe manchmal mehr Stapel als Auswahlen.</p></article>
+            <article class="resource-card"><h3>Mob</h3><p><code>/summon minecraft:zombie ~ ~ ~ {DeathLootTable:"harbor:harbor_guard"}</code> gibt einem einzelnen Mob deine Tabelle. Für alle Zombies setz den Namensraum auf <code>minecraft</code> und den Dateinamen auf <code>entities/zombie</code>. Eine einfache Drop-Chance ignoriert Plünderung.</p></article>
+            <article class="resource-card"><h3>Block</h3><p>Eine Einstellung für einen einzelnen Block gibt es nicht: Eine Blocktabelle wirkt nur als Ersatz, Namensraum <code>minecraft</code> und Dateiname <code>blocks/</code> plus Block, etwa <code>blocks/gravel</code>. Dann gilt sie für jeden Block dieser Art.</p></article>
+            <article class="resource-card"><h3>Angeln</h3><p>Eine Angel liest nie eine Tabelle aus deinem eigenen Namensraum. Ersetze <code>minecraft:gameplay/fishing/fish</code>, um nur die Fische zu ändern, oder <code>minecraft:gameplay/fishing</code> für den ganzen Fang samt Müll und Schätzen.</p></article>
+            <article class="resource-card"><h3>Geschenk</h3><p>Katzen lesen <code>minecraft:gameplay/cat_morning_gift</code>. Dorfbewohner, die sich bei einem Spieler mit „Held des Dorfes“ bedanken, lesen <code>minecraft:gameplay/hero_of_the_village/&lt;beruf&gt;_gift</code>, etwa <code>armorer_gift</code>.</p></article>
         </div>
     </section>
 
     <section class="page-section" id="tool-versions">
         <h2 class="section-title">Versionen</h2>
-        <p class="section-intro">Der Generator schreibt den 1.21+-Ordner <code>loot_table</code>; vor 1.21 hieß er <code>loot_tables</code>, dort also umbenennen. Mengenbereiche nutzen die ausdrückliche Form <code>minecraft:uniform</code>, die jede Version seit 1.17 liest.</p>
+        <p class="section-intro">Wähle oben die Version: 26.3 und 1.21 – 26.2 nutzen andere Schlüssel für Anzahl, Namen und Drop-Chancen, und jede überspringt die der anderen ohne Fehler. Mit der falschen Wahl lädt die Tabelle, verliert aber still ihre Anzahlen, Namen und Chancen. Bereiche stehen immer mit ihrem Typ da, <code>{"type": "minecraft:uniform", "min": 2, "max": 4}</code>: Ältere Anleitungen lassen ihn weg, und unser 26.3-Testserver startete nicht mit einem Datenpaket, dessen Tabelle <code>"rolls": {"min": 1, "max": 3}</code> enthielt. Der Ordner heißt seit 1.21 <code>loot_table</code>; davor hieß er <code>loot_tables</code>, dort also umbenennen.</p>
         <div class="tool-button-row"><a class="tool-button" href="/de/wiki-loot-table-generator/">Anleitung zu Beutetabellen</a><a class="tool-button tool-button-secondary" href="/de/datapack-generator/">Datenpaket-Generator</a></div>
     </section>
 </main>

@@ -222,30 +222,32 @@
             </div>
         </aside>
     </section>
-    <section class="page-section" id="tool-usage">
-        <h2 class="section-title">How to use the generator</h2>
-        <p class="section-intro">Set up a table, add pools and entries, and the JSON and its path update as you type. The presets show three common shapes.</p>
+    <section class="page-section" id="loot-odds">
+        <h2 class="section-title">What the three presets really give</h2>
+        <p class="section-intro">Worked out from the presets' own weights and ranges. A range of rolls or counts lands on each whole number in it equally often, so 2 to 4 rolls means two, three or four, a third of the time each.</p>
+        <p class="section-intro">Weight is a share of the pool, so every new entry dilutes the others: a fourth entry with weight 4 turns the diamond from 1/16 into 1/20. A drop chance is tested before the pick: a diamond with a 50% chance takes part in only half the picks, which makes it 1/32 per pick, and the rest of the time iron and gold share its place.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Start from a preset</h3><p>Dungeon chest rolls two to four times over iron, gold and a rare diamond. Rare mob drop gives a named sword 15% of the time. Fishing catch is mostly cod with a rare name tag.</p></article>
-            <article class="resource-card"><h3>Table type</h3><p>Chest, entity, block, fishing, gift or generic tells Minecraft in which situation the table is rolled. A condition that only makes sense for a mob kill never passes in a chest table.</p></article>
-            <article class="resource-card"><h3>Namespace and file name</h3><p>Together they give the path, <code>data/&lt;namespace&gt;/loot_table/&lt;file&gt;.json</code>, and the ID commands use, such as <code>harbor:harbor_dungeon</code>.</p></article>
-            <article class="resource-card"><h3>Pools and rolls</h3><p>Each pool rolls on its own. Rolls from 2 to 4 means two, three or four picks from that pool, chosen at random each time the table is used.</p></article>
-            <article class="resource-card"><h3>Entries</h3><p>Every entry has an item, a weight, a count range and optionally a custom name and a drop chance; the generator turns them into <code>set_count</code>, <code>set_name</code> and a <code>random_chance</code> condition.</p></article>
+            <article class="resource-card"><h3>Dungeon chest</h3><p>2 to 4 picks, each one iron 10/16 (62.5%), gold 5/16 (31%) or a diamond 1/16 (6%). A diamond turns up in about one chest in six (17.5%), and it takes 12 chests to be 90% sure of one. An average chest holds 4.7 iron and 1.9 gold ingots.</p></article>
+            <article class="resource-card"><h3>Rare mob drop</h3><p>The sword drops on 15% of kills. It takes 15 kills to be 90% sure of one, and after 10 kills one player in five still has none. On our 26.3 test server, 15 zombies out of 100 dropped it.</p></article>
+            <article class="resource-card"><h3>Fishing catch</h3><p>A name tag comes up on 1 catch in 21 (4.8%), so it takes 48 catches to be 90% sure of one.</p></article>
         </div>
     </section>
 
-    <section class="page-section" id="tool-pitfalls">
-        <h2 class="section-title">Reading the odds</h2>
+    <section class="page-section" id="loot-hookup">
+        <h2 class="section-title">Making the game roll your table</h2>
+        <p class="section-intro">A file in your data pack is rolled only when something points at it, and the table type decides what can. Test any table first with <code>/loot give @s loot harbor:harbor_dungeon</code>.</p>
         <div class="resource-grid">
-            <article class="resource-card"><h3>Weight is relative</h3><p>Weights 10, 5 and 1 in one pool mean 10/16, 5/16 and 1/16 per pick: about 62%, 31% and 6%. Adding an entry lowers the odds of all the others.</p></article>
-            <article class="resource-card"><h3>Drop chance comes first</h3><p>An entry with a drop chance is tested before the weighted pick. If the test fails, the entry is out for that pick and the others share the odds; on a pool with one entry it simply means "this often".</p></article>
-            <article class="resource-card"><h3>Hooking the table up</h3><p>Test it with <code>/loot give @s loot harbor:harbor_dungeon</code>. To use it, put it on a container, for example <code>/setblock ~ ~1 ~ minecraft:chest{LootTable:"harbor:harbor_dungeon"}</code>, or on a mob through its <code>DeathLootTable</code>.</p></article>
+            <article class="resource-card"><h3>Chest</h3><p><code>/setblock ~ ~1 ~ minecraft:chest{LootTable:"harbor:harbor_dungeon"}</code> rolls the table once, the first time the chest is opened. Filling a chest, Minecraft scatters the items over random empty slots and can split a stack in two, so a chest may show more stacks than picks.</p></article>
+            <article class="resource-card"><h3>Mob</h3><p><code>/summon minecraft:zombie ~ ~ ~ {DeathLootTable:"harbor:harbor_guard"}</code> gives one mob your table. To change every zombie, set the namespace to <code>minecraft</code> and the file name to <code>entities/zombie</code>. A plain drop chance ignores Looting.</p></article>
+            <article class="resource-card"><h3>Block</h3><p>There is no setting for one block: a block table works only as a replacement, namespace <code>minecraft</code> and file name <code>blocks/</code> plus the block, such as <code>blocks/gravel</code>. It then applies to every block of that kind.</p></article>
+            <article class="resource-card"><h3>Fishing</h3><p>A fishing rod never reads a table in your own namespace. Replace <code>minecraft:gameplay/fishing/fish</code> to change only the fish, or <code>minecraft:gameplay/fishing</code> to replace the whole catch, junk and treasure included.</p></article>
+            <article class="resource-card"><h3>Gift</h3><p>Cats read <code>minecraft:gameplay/cat_morning_gift</code>. Villagers thanking a Hero of the Village read <code>minecraft:gameplay/hero_of_the_village/&lt;profession&gt;_gift</code>, such as <code>armorer_gift</code>.</p></article>
         </div>
     </section>
 
     <section class="page-section" id="tool-versions">
         <h2 class="section-title">Versions</h2>
-        <p class="section-intro">The generator writes the 1.21+ folder <code>loot_table</code>; before 1.21 the folder was <code>loot_tables</code>, so rename it there. Count ranges use the explicit <code>minecraft:uniform</code> form, which every version since 1.17 reads.</p>
+        <p class="section-intro">Pick the version at the top: 26.3 and 1.21 – 26.2 use different keys for counts, names and drop chances, and each skips the other's keys without an error. With the wrong choice the table loads, but its counts, names and drop chances are quietly lost. Ranges are always written with their type, <code>{"type": "minecraft:uniform", "min": 2, "max": 4}</code>: older tutorials leave the type out, and our 26.3 test server refused to start with a data pack whose table had <code>"rolls": {"min": 1, "max": 3}</code>. The folder is <code>loot_table</code> from 1.21 on; before that it was <code>loot_tables</code>, so rename it there.</p>
         <div class="tool-button-row"><a class="tool-button" href="/wiki-loot-table-generator/">Loot table guide</a><a class="tool-button tool-button-secondary" href="/datapack-generator/">Data pack generator</a></div>
     </section>
 </main>
